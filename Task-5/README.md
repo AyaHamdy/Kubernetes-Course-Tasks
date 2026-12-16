@@ -139,7 +139,7 @@ kubectl get pods -n webapp-stack -l app=webapp-api -o wide
 kubectl uncordon minikube-m03
 ```
 
-The evicted Pod came back on `minikube` in 11 seconds; the drain also moved three Argo CD Pods, which restarted on other nodes.
+The evicted Pod came back on `minikube` in 11 seconds, and the curl loop kept running with no `FAILED` line during the drain. The drain also moved three Argo CD Pods, which restarted on other nodes.
 
 ![drain](screenshots/06-drain.png)
 
@@ -160,7 +160,7 @@ The evicted Pod came back on `minikube` in 11 seconds; the drain also moved thre
 | 11 | Self-heal | back to 2/2 |
 | 12 | Rollback in Git | release commit and its `Revert` commit |
 | 13 | PDB | MIN AVAILABLE 1, ALLOWED DISRUPTIONS 1 |
-| 14 | Drain | all nodes Ready, none SchedulingDisabled |
+| 14 | Drain | no `FAILED` line during the drain; all nodes Ready, none SchedulingDisabled |
 | 15 | Data kept | the Task 3 messages (`hello` from `student`) are still there |
 
 ![verify](screenshots/07-verify.png)
